@@ -180,8 +180,19 @@ const NavOptions = ({
 		setActiveNavLink(
 			active[0] ? active[0] : 'home'
 		);
-		setNavHeight(navRef.current.offsetHeight);
-	}, [setNavHeight, location, options]);
+	}, [location, options]);
+
+	useEffect(() => {
+		const measure = () => {
+			if(navRef.current) setNavHeight(navRef.current.scrollHeight);
+		}
+
+		measure(); // runs on mount, route change and whenever the menu (opens/closes)
+
+		window.addEventListener("resize", measure);
+
+		return () => window.removeEventListener("resize", measure);
+	}, [hamburgerMenuActiveStatus, location, options]);
 
 	useEffect(() => {
 		function handleClickOutside(e) {
