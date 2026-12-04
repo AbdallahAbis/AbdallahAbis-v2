@@ -70,7 +70,7 @@ const Links = styled.div`
 	}
 `;
 
-const Contact = ({ data: { subtitle, paragraph, contact } }) => {
+const Contact = ({ data: { subtitle, paragraph, email, contact } }) => {
 	return (
 		<Container data-animate id='contact'>
 			<Title>Get in touch.</Title>
@@ -78,13 +78,11 @@ const Contact = ({ data: { subtitle, paragraph, contact } }) => {
 
 			<p>{paragraph}</p>
 
-			{contact?.[0] && (
-				<Button href={contact[0].link} tag='a' target='_blank'>
-					{contact[0].text}
-				</Button>
-			)}
+			<Button href={email.link} tag='a' target='_blank'>
+				{email.text}
+			</Button>
 			<Links>
-				{contact?.slice(1).map((contactWay, i) => (
+				{contact.map((contactWay, i) => (
 					<a key={i} href={contactWay?.link} target='_blank' rel='noopener noreferrer'>
 						{contactWay?.text}
 					</a>
