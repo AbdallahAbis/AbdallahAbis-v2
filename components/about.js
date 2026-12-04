@@ -16,6 +16,7 @@ const Container = styled.section`
   }
 `;
 const InnerContainer = styled.div`
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -52,6 +53,7 @@ const Bio = styled(Paragraph)`
   @media ${device.xLarge} {
     margin-bottom: 0;
     max-width: 80rem;
+    justify-self: center;
     text-align: left;
     grid-row: 2;
   }
@@ -131,6 +133,8 @@ const ObjectContainer = styled.div`
 
   @media ${device.xLarge} {
     grid-row: 3;
+    max-width: 80rem;
+    justify-self: center;
     margin: 0;
   }
 `;
@@ -228,7 +232,7 @@ export function PhotoGrid({ photos }) {
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes="(min-width: 1025px) 33vw, (min-width: 641px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 270px, (min-width: 1025px) 33vw, (min-width: 641px) 50vw, 100vw"
               className="image"
             />
           </PhotoWrapper>
