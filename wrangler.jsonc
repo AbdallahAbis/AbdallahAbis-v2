@@ -1,7 +1,7 @@
 {
   // Static site on Cloudflare Workers (assets only, no Worker script).
   // Build with `yarn build`, which writes the static export to ./out.
-  "name": "abis-dev",
+  "name": "abdallahabis-v2",
   "compatibility_date": "2026-12-04",
   "assets": {
     "directory": "./out",
