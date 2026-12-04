@@ -4,6 +4,6 @@ paragraph: "Backend engineer for live TypeScript products, and I take on fronten
 buttons:
   [
     { text: 'See my work', link: '/#work' },
-    { text: 'Get in touch', link: '/#contact' },
+    { text: 'Get in touch', link: '/#contact', variant: 'secondary' },
   ]
 ---

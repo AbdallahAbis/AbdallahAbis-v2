@@ -3,6 +3,7 @@ import device from '../theme/media';
 import { scaleUp } from '../lib/animations';
 import CustomButton from './custom/button';
 import Headline from './custom/headline';
+import socialLinks from '../lib/socialLinks';
 
 const Container = styled.section`
 	margin: 0 auto;
@@ -70,7 +71,7 @@ const Links = styled.div`
 	}
 `;
 
-const Contact = ({ data: { subtitle, paragraph, email, contact } }) => {
+const Contact = ({ data: { subtitle, paragraph, email } }) => {
 	return (
 		<Container data-animate id='contact'>
 			<Title>Get in touch.</Title>
@@ -78,13 +79,13 @@ const Contact = ({ data: { subtitle, paragraph, email, contact } }) => {
 
 			<p>{paragraph}</p>
 
-			<Button href={email.link} tag='a' target='_blank'>
-				{email.text}
+			<Button href={`mailto:${email}`} tag='a'>
+				{email}
 			</Button>
 			<Links>
-				{contact.map((contactWay, i) => (
-					<a key={i} href={contactWay?.link} target='_blank' rel='noopener noreferrer'>
-						{contactWay?.text}
+				{socialLinks.map(({ id, label, url }) => (
+					<a key={id} href={url} target='_blank' rel='noopener noreferrer'>
+						{label}
 					</a>
 				))}
 			</Links>

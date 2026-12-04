@@ -2,6 +2,7 @@ import { useContext, useEffect } from "react";
 import styled from "styled-components";
 import { AnimationsContext } from "../../contexts/animationsContext";
 import { rollInBottom } from "../../lib/animations";
+import socialLinks from "../../lib/socialLinks";
 import Github from "../../public/icons/github.svg";
 import LinkedIn from "../../public/icons/linkedin.svg";
 import UpWork from "../../public/icons/upwork.svg";
@@ -54,51 +55,32 @@ export const Icon = styled.a`
   }
 `;
 
-const SVG = ({ name }) =>
-  name === "LinkedIn" ? (
-    <LinkedIn />
-  ) : name === "upWork" ? (
-    <UpWork />
-  ) : name === "GitHub" ? (
-    <Github />
-  ) : name === 'Instagram' ? (
-		<Instagram />
-	): null;
-const socialMedia = [
-  {
-    name: "upWork",
-    url: "https://www.upwork.com/freelancers/~012d12ad79941dfff5",
-  },
-  {
-    name: "GitHub",
-    url: "https://github.com/AbdallahAbis",
-  },
-  {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/abdallah-abis/",
-  },
-  {
-    name: "Instagram",
-    url: "https://www.instagram.com/abis.abdallah",
-  },
-];
+const icons = {
+  upwork: UpWork,
+  linkedin: LinkedIn,
+  github: Github,
+  instagram: Instagram,
+};
 
 const SocialMedia = (props) => {
   const [noAnimations] = useContext(AnimationsContext);
 
   return (
     <SocialContainer noAnimations={noAnimations} {...props}>
-      {socialMedia.map(({ name, url }, i) => (
-        <Icon
-          key={i}
-          aria-label={name}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <SVG name={name} />
-        </Icon>
-      ))}
+      {socialLinks.map(({ id, label, url }) => {
+        const SvgIcon = icons[id];
+        return (
+          <Icon
+            key={id}
+            aria-label={label}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {SvgIcon && <SvgIcon />}
+          </Icon>
+        );
+      })}
     </SocialContainer>
   );
 };

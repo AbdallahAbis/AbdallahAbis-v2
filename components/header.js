@@ -240,12 +240,12 @@ const Header = ({ data: { headline, paragraph, buttons } }) => {
 					</Title>
 					<Description noAnimations={noAnimations}>{paragraph}</Description>
 					<Buttons>
-						{buttons?.map(({ text, link }, i) => (
+						{buttons?.map(({ text, link, variant }, i) => (
 							<Button
 								key={i}
 								href={link}
 								noAnimations={noAnimations}
-								$secondary={i > 0}
+								$secondary={variant === 'secondary'}
 							>
 								<span className='before'></span> {text}
 								<span className='after'></span>
