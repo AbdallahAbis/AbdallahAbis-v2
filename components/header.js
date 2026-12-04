@@ -200,6 +200,11 @@ const Button = styled(CustomButton)`
 			&:after {
 				background: transparent;
 			}
+			@media (hover: hover) {
+				&:hover {
+					color: var(--color-primary);
+				}
+			}
 		`}
 `;
 const Buttons = styled.div`
