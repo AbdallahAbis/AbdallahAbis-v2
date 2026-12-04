@@ -34,3 +34,6 @@ yarn-error.log*
 .vercel
 
 .history
+
+# wrangler local state
+.wrangler/

@@ -18,7 +18,7 @@
 
 <br />
 
-> This portfolio was thoughtfully designed and developed by [**Abdallah Abis**](https://twitter.com/Dev_abis) using [**Next.js**](https://nextjs.org/), and is proudly hosted on [**Vercel**](https://vercel.com/).  
+> This portfolio was thoughtfully designed and developed by [**Abdallah Abis**](https://twitter.com/Dev_abis) using [**Next.js**](https://nextjs.org/), and is hosted on [**Cloudflare Workers**](https://workers.cloudflare.com/).  
 > ✨ Feel free to explore, fork, or contribute!
 
 ---
@@ -68,7 +68,11 @@ To create an optimized production build:
 yarn build
 ```
 
-You can then serve it with any static hosting platform or deploy directly via Vercel.
+This writes a static export to `out/`. Preview it locally the way Cloudflare serves it:
+
+```bash
+yarn start
+```
 
 ---
 
@@ -82,12 +86,13 @@ To dive deeper into the technologies used:
 
 ---
 
-## ☁️ Deploy to Vercel
+## ☁️ Deployment
 
-Deploy the site in seconds using Vercel:
+The site is deployed on Cloudflare Workers (static assets) via Workers Builds, configured in `wrangler.jsonc`:
 
-➡️ [**Deploy Now on Vercel**](https://vercel.com/import?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme)
+- Production: every push to `main` runs `yarn build` then `npx wrangler deploy`.
+- Pull requests: branch builds run `npx wrangler preview` and get their own `workers.dev` preview URL.
 
-Or check the [official deployment guide](https://nextjs.org/docs/deployment) for more options.
+Node 26 and Yarn 1 are pinned in `.node-version` and `package.json`.
 
 ---
