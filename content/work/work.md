@@ -1,53 +1,35 @@
 ---
-projects:
+selected:
   [
     {
-      image: '/projects/koons.jpg',
-      techs: [Gatsby.js, Graphql, TailwindCss, Sanity CMS, Cloudflare workers],
-      description: "Worked with other developers at TouchlessInc to build a new fast website for one of the biggest auto dealers in the US with ~29 locations, I was one of the core team members who built the website from scratch, I built some of the UI and functionality, especially the SRP and VDP pages, and worked on Cloudflare workers, I also worked on the Stock syncing from vAuto to Sanity CMS.",
-      live: 'https://www.koons.com/',
+      title: 'Consolidating many client CMS datasets into one shared dataset',
+      meta: 'Touchless Inc. · 2026',
+      description: 'Led the implementation and cutover. Tenant-scoped roles replaced per-client ones, old datasets were deleted only after a tested restore, and uncached API requests fell by about 85%.',
     },
     {
-      image: '/projects/Akoni.jpg',
-      techs: [Gatsby.js, Graphql, Redux, Redux-persist, TailwindCss, Shopify CMS],
-      description: "I've had the pleasure to work with <a href='http://standby.pa-th.com/' target='_blank'>PATH</a> on another project which is an online presence for Akoni where they can sell their products, I handled most of the UI, Functionality, and API calls while PATH has handled Shopify CMS config."  ,
-      live: 'https://akoni.com/',
+      title: 'Rebuilding a dealer inventory sync pipeline on Cloudflare Workflows',
+      meta: 'Touchless Inc. · 2026',
+      description: 'Co-designed the rebuild and led the implementation, with per-source isolation, a dry-run mode and a targeted resync.',
     },
     {
-      image: '/projects/cutByFred.jpg',
-      techs: [Gatsby.js, Graphql, Redux, Redux-persist, TailwindCss, Wordpress CMS],
-      description: "I've had the pleasure to work with <a href='http://standby.pa-th.com/' target='_blank'>PATH</a> to build an online presence for Cut By Fred where they can sell their products and allow clients to book appointments, I handled most of the UI, Functionality, and API calls while PATH has handled wordpress CMS and some of the UI details."  ,
-      live: 'https://cutbyfred.com/',
+      title: 'Moving production services off a GraphQL layer to direct PostgreSQL',
+      meta: 'Touchless Inc. · 2026',
+      description: 'Co-led. One service at a time, with each external contract kept.',
+    },
+  ]
+earlier:
+  [
+    {
+      title: 'Koons and the previous dealer website platform',
+      description: "Core-team engineer on the previous generation of a shared platform that powered websites for multiple car dealers, with Koons as the public example. It's where my work on the platform's inventory and data systems began.",
     },
     {
-      image: '/projects/shopse.jpg',
-      techs:
-        [Gatsby.js, GraphQl, Redux.js, Stripe, Strapi CMS, Styled-components],
-      description:
-        'Shopse is a complete online shop. Built from scratch using Gatsby
-        and pure CSS for performance and SEO, it has Search, Sort,
-        Category functionalities.',
-      live: 'https://shopse.netlify.app/',
-      code: 'https://github.com/AbdallahAbis/Shopse-client',
+      title: 'Executive analytics dashboard',
+      description: "Took over and extended a TypeScript and React dashboard for an enterprise client, a codebase I hadn't written.",
     },
     {
-      image: '/projects/wearandsmile.jpg',
-      techs:
-        [React.js, Redux.js, Redux-saga, Firebase, Styled-components, Stripe],
-      description:
-        "Wear and Shop is my first website built using React.js and it's an
-        imaginary eCommerce website that was designed and developed by me.
-        I tried to implement most of the necessary things on an eCommerce
-        website.",
-      live: 'https://wearandsmile.netlify.app/',
-      code: 'https://github.com/AbdallahAbis/smile',
-    },
-    {
-      image: '/projects/portfolio-v1.jpg',
-      techs: [Gatsby.js, Styled-components, Markdown],
-      description: 'I built version 1 of my portfolio while learning Gatsby.js, the portfolio has bunch of CSS animations and it was re-designed by me as the design was inspired but another person.',
-      live: 'https://v1.abis.dev',
-      code: 'https://github.com/AbdallahAbis/Abdallah-Abis',
+      title: 'Ecommerce sites (2021)',
+      description: 'Gatsby ecommerce sites for two brands, built for a client. Both brands have since moved to other platforms.',
     },
   ]
 ---
