@@ -22,9 +22,9 @@ skills:
   ]
 
 images: [
-  {src: "/images/abis.jpeg", alt: "A photo of me in a cafe, looking at the camera with a smile.", primary: true},
-  {src: "/images/building.jpeg", alt: "A photo of me in a cafe, looking at the camera with a smile.", },
-  {src: "/images/setup.jpeg", alt: "A photo of me in a cafe, looking at the camera with a smile.", },
+  {src: "/images/abis.jpg", alt: "Me crouching on a hillside farm with my camera, smiling, next to a sheep.", primary: true},
+  {src: "/images/temple.jpg", alt: "A man kneeling in prayer before a golden Buddha statue in a carved wooden temple hall.", },
+  {src: "/images/market.jpg", alt: "A market vendor in a conical hat and polka-dot shirt bending over a basket of vegetables.", },
   ]
 ---
 

@@ -247,7 +247,13 @@ export function PhotoGrid({ photos }) {
             $index={index}
             data-animate
           >
-            <Image src={photo.src} alt={photo.alt} fill className="image" />
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(min-width: 1441px) 300px, (min-width: 1025px) 33vw, (min-width: 641px) 50vw, 100vw"
+              className="image"
+            />
           </PhotoWrapper>
         ))}
       </Grid>
