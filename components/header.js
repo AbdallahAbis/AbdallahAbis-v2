@@ -20,6 +20,11 @@ const Container = styled.section`
 	justify-content: center;
 	align-items: center;
 	min-height: calc(100vh - var(--nav));
+
+	/* Desktop: centre the hero in the space below the nav */
+	@media ${device.xLarge} {
+		padding-top: 0;
+	}
 `;
 const InnerContainer = styled.div`
 	height: 100%;
@@ -31,13 +36,15 @@ const InnerContainer = styled.div`
 		display: grid;
 		grid-template-columns: 1.5fr 1fr;
 		grid-gap: 3rem;
+		align-content: center;
+		align-items: center;
+		min-height: calc(100vh - var(--nav));
+		padding-top: 0;
 		max-width: 1025px;
 	}
 	@media ${device.xxLarge} {
 		grid-template-columns: 1fr 1fr;
 		max-width: 1280px;
-		min-height: calc(100vh - var(--nav));
-		padding-top: 5rem;
 	}
 	@media ${device.huge} {
 		max-width: 1441px;
@@ -49,7 +56,6 @@ const InnerContainer = styled.div`
 const ContentContainer = styled.div`
 	@media ${device.xxLarge} {
 		grid-column: 1;
-		margin-top: 8rem;
 	}
 `;
 const Title = styled(Headline)`
