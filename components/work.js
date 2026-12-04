@@ -15,6 +15,7 @@ const List = styled.ol`
   max-width: 80rem;
   margin: 0 auto;
   text-align: left;
+  opacity: ${({ $muted }) => ($muted ? 0.75 : 1)};
 `;
 const Row = styled.li`
   display: grid;
@@ -62,68 +63,56 @@ const Description = styled.p`
   margin-top: 1.5rem;
   opacity: 0.85;
 `;
-const Earlier = styled.div`
+const Role = styled.p`
+  font-family: var(--font-code);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--color-main);
+  margin-top: 0.5rem;
+`;
+const EarlierHeading = styled.h3`
   max-width: 80rem;
-  margin: 6rem auto 0;
+  margin: 8rem auto 2rem;
   text-align: left;
+  font-family: var(--font-code);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--color-main);
 
   &.animate {
     animation: ${slideInBottom} var(--animation-duration)
       cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
   }
-
-  h3 {
-    font-family: var(--font-code);
-    font-size: 1.2rem;
-    font-weight: 400;
-    color: var(--color-main);
-    margin-bottom: 2rem;
-  }
-
-  li {
-    font-family: var(--font-circular);
-    font-size: 1.4rem;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-    opacity: 0.85;
-  }
-
-  strong {
-    font-weight: 500;
-    opacity: 1;
-  }
 `;
 // Styles End
 
-const Work = ({ data: { selected, earlier } }) => {
+const ProjectList = ({ projects, start = 1, muted = false }) => (
+  <List start={start} $muted={muted}>
+    {projects.map(({ title, meta, role, description }, i) => (
+      <Row key={title} data-animate>
+        <Number>{String(start + i).padStart(2, "0")}</Number>
+        <div>
+          <ProjectTitle>{title}</ProjectTitle>
+          {meta && <Meta>{meta}</Meta>}
+          {role && <Role>{role}</Role>}
+          <Description>{description}</Description>
+        </div>
+      </Row>
+    ))}
+  </List>
+);
+
+const Work = ({ data: { selected = [], earlier = [] } }) => {
   return (
     <Container id="work">
       <Title data-animate>Selected work.</Title>
+      <ProjectList projects={selected} />
 
-      <List>
-        {selected?.map(({ title, meta, description }, i) => (
-          <Row key={i} data-animate>
-            <Number>{String(i + 1).padStart(2, "0")}</Number>
-            <div>
-              <ProjectTitle>{title}</ProjectTitle>
-              <Meta>{meta}</Meta>
-              <Description>{description}</Description>
-            </div>
-          </Row>
-        ))}
-      </List>
-
-      {earlier?.length > 0 && (
-        <Earlier data-animate>
-          <h3>Earlier work</h3>
-          <ul>
-            {earlier.map(({ title, description }, i) => (
-              <li key={i}>
-                <strong>{title}.</strong> {description}
-              </li>
-            ))}
-          </ul>
-        </Earlier>
+      {earlier.length > 0 && (
+        <>
+          <EarlierHeading data-animate>Earlier work</EarlierHeading>
+          <ProjectList projects={earlier} start={selected.length + 1} muted />
+        </>
       )}
     </Container>
   );
