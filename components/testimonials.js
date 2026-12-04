@@ -47,7 +47,7 @@ const InnerContainer = styled.div`
 	flex-wrap: nowrap;
 	transition: transform 0.5s ease;
 `;
-const Testimonial = styled.div`
+const Testimonial = styled.figure`
 	flex-shrink: initial;
 
 	width: 100%;
