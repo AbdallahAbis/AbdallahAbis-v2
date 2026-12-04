@@ -1,0 +1,11 @@
+{
+  // Static site on Cloudflare Workers (assets only, no Worker script).
+  // Build with `yarn build`, which writes the static export to ./out.
+  "name": "abis-dev",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "./out",
+    // Serve out/404.html with a 404 status for unknown paths.
+    "not_found_handling": "404-page"
+  }
+}

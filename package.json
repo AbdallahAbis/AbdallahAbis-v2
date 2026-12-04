@@ -5,14 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "npx wrangler dev"
   },
   "engines": {
     "node": "26.x"
   },
   "dependencies": {
     "@plaiceholder/next": "^2.5.0",
-    "@vercel/speed-insights": "^1.0.1",
     "gray-matter": "^4.0.2",
     "next": "14.0.4",
     "plaiceholder": "^2.5.0",
