@@ -109,7 +109,7 @@ Visit [http://localhost:3000](http://localhost:3000) in your browser.
 yarn build
 ```
 
-Start the production server with:
+This writes a static export to `out/`. To build and serve it locally the way Cloudflare does:
 
 ```bash
 yarn start
@@ -119,7 +119,7 @@ yarn start
 
 ## ☁️ Deployment
 
-This project is optimized for deployment on [Vercel](https://vercel.com). Simply import your repo, set it up via the Vercel dashboard, and you're good to go.
+The site is a static export served by [Cloudflare Workers](https://workers.cloudflare.com/) static assets (see `wrangler.jsonc`). Workers Builds deploys `main` to production and gives each pull request branch a preview URL.
 
 ---
 
