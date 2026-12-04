@@ -8,7 +8,7 @@ import {
 	tiltInBottomRight,
 } from '../lib/animations';
 import device from '../theme/media';
-import Analytics from './inner-components/analytics';
+import { siteTitle } from '../lib/site';
 import CustomButton from './custom/button';
 import Headline from './custom/headline';
 import Paragraph from './custom/paragraph';
@@ -20,6 +20,11 @@ const Container = styled.section`
 	justify-content: center;
 	align-items: center;
 	min-height: calc(100vh - var(--nav));
+
+	/* Desktop: centre the hero in the space below the nav */
+	@media ${device.xLarge} {
+		padding-top: 0;
+	}
 `;
 const InnerContainer = styled.div`
 	height: 100%;
@@ -31,13 +36,15 @@ const InnerContainer = styled.div`
 		display: grid;
 		grid-template-columns: 1.5fr 1fr;
 		grid-gap: 3rem;
+		align-content: center;
+		align-items: center;
+		min-height: calc(100vh - var(--nav));
+		padding-top: 0;
 		max-width: 1025px;
 	}
 	@media ${device.xxLarge} {
 		grid-template-columns: 1fr 1fr;
 		max-width: 1280px;
-		min-height: calc(100vh - var(--nav));
-		padding-top: 5rem;
 	}
 	@media ${device.huge} {
 		max-width: 1441px;
@@ -49,7 +56,6 @@ const InnerContainer = styled.div`
 const ContentContainer = styled.div`
 	@media ${device.xxLarge} {
 		grid-column: 1;
-		margin-top: 8rem;
 	}
 `;
 const Title = styled(Headline)`
@@ -192,28 +198,74 @@ const Button = styled(CustomButton)`
 		margin: 0;
 		animation-delay: ${({ noAnimations }) => (noAnimations ? '0.4s' : '3.3s')};
 	}
+	${({ $secondary }) =>
+		$secondary &&
+		css`
+			color: var(--color-main);
+			background: transparent;
+			border: 1px solid var(--color-main);
+			&:after {
+				background: transparent;
+			}
+			@media (hover: hover) {
+				&:hover {
+					color: var(--color-primary);
+					background-color: var(--color-text);
+					border-color: var(--color-text);
+					.before,
+					.after {
+						display: none;
+					}
+				}
+			}
+		`}
+`;
+const Buttons = styled.div`
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2rem;
+
+	& > * {
+		margin: 0;
+	}
+
+	@media ${device.xxLarge} {
+		justify-content: flex-start;
+	}
 `;
 // Styles End
 
-const Header = ({ data: { headline, paragraph, button, analytics } }) => {
+const Header = ({ data: { summary, paragraph, buttons } }) => {
 	const [noAnimations] = useContext(AnimationsContext);
 	return (
 		<Container id='home'>
 			<InnerContainer>
 				<ContentContainer>
-					<Title aria-label={headline} noAnimations={noAnimations}>
-						{headline}
+					{/* Trailing dot takes the accent color, like the other section titles */}
+					<Title aria-label={siteTitle} noAnimations={noAnimations}>
+						{`${siteTitle}.`}
 					</Title>
-					<Description noAnimations={noAnimations}>{paragraph}</Description>
-					<Button href='/#testimonials' noAnimations={noAnimations}>
-						<span className='before'></span> {button}
-						<span className='after'></span>
-					</Button>
+					<Description noAnimations={noAnimations}>
+						{summary} {paragraph}
+					</Description>
+					<Buttons>
+						{buttons?.map(({ text, link, variant }) => (
+							<Button
+								key={link}
+								href={link}
+								noAnimations={noAnimations}
+								$secondary={variant === 'secondary'}
+							>
+								<span className='before'></span> {text}
+								<span className='after'></span>
+							</Button>
+						))}
+					</Buttons>
 				</ContentContainer>
 				<ComputerContainer noAnimations={noAnimations}>
 					<Computer />
 				</ComputerContainer>
-				<Analytics data={analytics} noAnimations={noAnimations} />
 			</InnerContainer>
 		</Container>
 	);

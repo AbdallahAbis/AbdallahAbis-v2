@@ -1,6 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import Typewriter from 'typewriter-effect/dist/core';
+import { siteTitle } from '../../lib/site';
+
+// Each entry is typed, then deleted, after "I work with ". The last one stays.
+const stack = ['Cloudflare.', 'PostgreSQL.', 'Sanity.', 'TypeScript.'];
 
 const Container = styled.div`
 	font-family: var(--font-code);
@@ -19,43 +23,36 @@ const Typing = () => {
 			loop: true,
 		});
 
-		typeWriter
+		const intro = typeWriter
 			.start()
 			.pauseFor(6500)
 			.typeString('Hi there,<br/>')
 			.pauseFor(500)
 			.typeString("I'm Abdallah.<br/>")
 			.pauseFor(1000)
-			.typeString("I'm 20 years old.<br/>")
+			.typeString('Based in Chiang Mai, Thailand.<br/>')
 			.pauseFor(1000)
-			.typeString('Based in Agadir, Morocco.<br/>')
+			.typeString(`${siteTitle}.<br/><br/>`)
+			.pauseFor(500)
+			.typeString('I work with ');
+
+		stack.slice(0, -1).forEach((tech) => {
+			intro.typeString(tech).deleteChars(tech.length).pauseFor(500);
+		});
+
+		intro
+			.typeString(`${stack[stack.length - 1]}<br/><br/><br/>`)
 			.pauseFor(1000)
-			.typeString('Self-thought front-end web developer.<br/><br/>')
-			.pauseFor(100)
-			.typeString('I use Pure HTML/CSS/JS.<br/><br/>')
-			.pauseFor(500)
-			.typeString('I love React.js.')
-			.deleteChars(9)
-			.pauseFor(500)
-			.typeString('Gatsby.js.')
-			.deleteChars(10)
-			.pauseFor(500)
-			.typeString('Redux.js.')
-			.deleteChars(9)
-			.pauseFor(500)
-			.typeString('TailwindCss.')
-			.deleteChars(12)
-			.pauseFor(500)
-			.typeString('Bootstrap.<br/><br/><br/>')
-			.pauseFor(1000)
-			.typeString('Welcome To My Personal Portfolio.<br/><br/>')
+			.typeString('Taking on new contract work, remote.<br/><br/>')
 			.pauseFor(1000)
 			.typeString(
-				"<span style='color: var(--color-main);'><strong>Don't Forget To Say Hi!.</strong></span>"
+				"<span style='color: var(--color-main);'><strong>Get in touch.</strong></span>"
 			)
 			.pauseFor(5000)
 			.deleteAll(0);
-	});
+
+		return () => typeWriter.stop();
+	}, []);
 
 	return (
 		<Container>

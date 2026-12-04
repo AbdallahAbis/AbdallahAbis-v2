@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { useContext, useEffect, useState } from 'react';
 import { AnimationsContext } from '../../contexts/animationsContext';
 import AnimateInView from '../../lib/isInView';
+import { siteTitle } from '../../lib/site';
 import GlobalStyles from '../../theme/global/global-styles';
 import Footer from '../footer';
 import Particles from '../inner-components/particles';
@@ -13,12 +14,12 @@ import Navigation from '../navigation';
 const Layout = ({ children, data }) => {
 	const location = useRouter();
 	const { asPath } = location;
-	const [sectionForTitle, setSectionForTitle] = useState('Front-end Web Dev');
+	const [sectionForTitle, setSectionForTitle] = useState(siteTitle);
 	const [noAnimations, setNoAnimations] = useContext(AnimationsContext);
 
 	// Changes the Window Title (The Part After | )
 	const changeTitle = (path) => {
-		if (!path || path === '/') return setSectionForTitle('Front-end Web Dev');
+		if (!path || path === '/') return setSectionForTitle(siteTitle);
 		setSectionForTitle(path);
 	};
 
