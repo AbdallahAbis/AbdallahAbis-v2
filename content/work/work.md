@@ -1,5 +1,5 @@
 ---
-# Descriptions and roles follow the approved profile copy (Upwork portfolio wording).
+# Selected work uses the approved Upwork portfolio wording; earlier work uses the short abis.dev wording.
 selected:
   [
     {
@@ -26,12 +26,12 @@ earlier:
     {
       title: 'Koons and the previous dealer website platform',
       meta: 'Touchless Inc.',
-      description: 'Until its latest rebuild, Koons.com ran on a platform that powered websites for multiple car dealers. On the core team I built the inventory search and detail pages shoppers used, the shared component library behind them, and the edge logic that served them. It''s also where my work on the platform''s inventory and data systems began.',
+      description: 'Core-team engineer on the previous generation of a shared platform that powered websites for multiple car dealers, with Koons as the public example. It''s where my work on the platform''s inventory and data systems began.',
     },
     {
       title: 'Executive analytics dashboard',
       meta: 'Enterprise client · Upwork',
-      description: 'An enterprise client handed me their TypeScript and React analytics dashboard, a codebase I hadn''t written, and needed someone to keep it moving. Over four months I made it mine: reusable charts, image and PDF export, an API integration that holds up when one request fails, and a modernized styling system.',
+      description: 'Took over and extended a TypeScript and React dashboard for an enterprise client, a codebase I hadn''t written.',
     },
     {
       title: 'Ecommerce sites',
