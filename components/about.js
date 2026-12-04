@@ -39,7 +39,7 @@ const Title = styled(Headline)`
 
   @media ${device.xLarge} {
     grid-row: 1;
-    justify-content: flex-start;
+    justify-content: center;
   }
 `;
 const Bio = styled(Paragraph)`
@@ -105,6 +105,9 @@ const SkillsContainer = styled.div`
     grid-row-gap: 2.5rem;
     grid-row: 4;
     justify-items: left;
+    width: 100%;
+    max-width: 80rem;
+    justify-self: center;
   }
 `;
 const Skill = styled.p`
