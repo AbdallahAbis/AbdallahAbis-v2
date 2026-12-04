@@ -37,7 +37,6 @@ const Title = styled(Headline)`
   }
 
   @media ${device.xLarge} {
-    grid-row: 1;
     justify-content: flex-start;
     margin-bottom: 2.5rem;
   }
@@ -52,10 +51,10 @@ const Bio = styled(Paragraph)`
 
   @media ${device.xLarge} {
     margin-bottom: 6rem;
+    width: 100%;
     max-width: 80rem;
     justify-self: center;
     text-align: left;
-    grid-row: 2;
   }
 `;
 const SkillsContainer = styled.div`
@@ -103,7 +102,6 @@ const SkillsContainer = styled.div`
   }
   @media ${device.xLarge} {
     grid-row-gap: 2.5rem;
-    grid-row: 4;
     justify-items: left;
     width: 100%;
     max-width: 80rem;
@@ -135,7 +133,6 @@ const ObjectContainer = styled.div`
   border-radius: 5px;
 
   @media ${device.xLarge} {
-    grid-row: 3;
     max-width: 80rem;
     justify-self: center;
     margin: 0 0 6rem;
