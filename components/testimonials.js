@@ -2,8 +2,6 @@ import { useEffect } from 'react';
 import styled from 'styled-components';
 import Icon from '../public/icons/arrow.svg';
 import OpenQuote from '../public/icons/quote.svg';
-import Star from '../public/icons/star.svg';
-import Upwork from '../public/icons/upwork.svg';
 import device from '../theme/media';
 import { slideInBottom } from '../lib/animations';
 import carousel from '../lib/carousel';
@@ -85,12 +83,18 @@ const Testimonial = styled.div`
 		height: 2rem;
 	}
 
-	span {
-		position: absolute;
-		right: 2rem;
-		bottom: 0.5rem;
-		font-size: 1rem;
-		width: max-content;
+	figcaption {
+		align-self: flex-end;
+		margin-top: 2rem;
+		text-align: right;
+		font-size: 1.3rem;
+		line-height: 1.5;
+
+		small {
+			display: block;
+			font-size: 1.1rem;
+			opacity: 0.6;
+		}
 	}
 	.quoteOpen,
 	.quoteClose {
@@ -108,58 +112,6 @@ const Testimonial = styled.div`
 		align-self: flex-end;
 		transform: rotate(180deg);
 		margin-right: -1rem;
-	}
-`;
-const Stars = styled.div`
-	height: 5rem;
-	width: 5rem;
-	background-color: var(--color-primary);
-	border-radius: 50%;
-	border-bottom: 2px solid var(--color-primary-diff-2);
-
-	display: flex;
-	justify-content: center;
-	align-items: center;
-
-	position: absolute;
-	top: 0;
-	left: 50%;
-	transform: translate(-50%, -50%);
-
-	svg {
-		fill: var(--color-main);
-		width: 50%;
-		height: 50%;
-	}
-
-	span {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-
-		color: var(--color-primary);
-		font-weight: 700;
-		transform: translate(-50%, -50%);
-	}
-`;
-const Image = styled.div`
-	height: 5rem;
-	width: 5rem;
-	background-color: var(--color-primary);
-	border-radius: 50%;
-	border: 2px solid var(--color-primary-diff-2);
-
-	display: flex;
-	justify-content: center;
-	align-items: center;
-
-	position: absolute;
-	bottom: 0;
-	transform: translateY(50%);
-
-	svg {
-		margin-bottom: unset;
-		fill: var(--color-main);
 	}
 `;
 const ScrollButtons = styled.div`
@@ -208,24 +160,19 @@ const Testimonials = ({ data: { testimonials } }) => {
 	}, []);
 	return (
 		<Container id='testimonials'>
-			<Title data-animate>What Clients Say.</Title>
+			<Title data-animate>What people say.</Title>
 			<OuterContainer data-animate>
 				<InnerContainer id='testimonials-slides'>
-					{testimonials.map(({ testimonial, client, stars }, i) => (
+					{testimonials.map(({ testimonial, name, role }, i) => (
 						<Testimonial key={i} className='testimonial-slide'>
-							<Stars>
-								<Star></Star>
-								<span>{stars}</span>
-							</Stars>
 							<OpenQuote className='quoteOpen' />
 							<q>{testimonial}</q>
 							<OpenQuote className='quoteClose' />
 
-							<Image>
-								<Upwork />
-							</Image>
-
-							<span>{client}</span>
+							<figcaption>
+								{name}
+								<small>{role}</small>
+							</figcaption>
 						</Testimonial>
 					))}
 				</InnerContainer>
