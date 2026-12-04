@@ -147,7 +147,9 @@ const About = ({ data: { skills, images, contentHtml, blurredImage } }) => {
         <Title data-animate forwardedAs="h2">
           A Little About Me.
         </Title>
+        {/* div, not p: the markdown HTML is its own <p> paragraphs */}
         <Bio
+          forwardedAs="div"
           data-animate
           dangerouslySetInnerHTML={{
             __html: contentHtml,
