@@ -7,6 +7,6 @@ contact:
     { link: 'https://www.upwork.com/freelancers/~012d12ad79941dfff5', text: 'Upwork' },
     { link: 'https://www.linkedin.com/in/abdallah-abis/', text: 'LinkedIn' },
     { link: 'https://github.com/AbdallahAbis', text: 'GitHub' },
-    { link: 'https://www.instagram.com/abis_abdallah', text: 'Instagram' },
+    { link: 'https://www.instagram.com/abis.abdallah', text: 'Instagram' },
   ]
 ---
