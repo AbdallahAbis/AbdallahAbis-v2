@@ -230,7 +230,8 @@ const Buttons = styled.div`
 		margin: 0;
 	}
 
-	@media ${device.xxLarge} {
+	/* Left-align with the title and intro, which switch at xLarge */
+	@media ${device.xLarge} {
 		justify-content: flex-start;
 	}
 `;
