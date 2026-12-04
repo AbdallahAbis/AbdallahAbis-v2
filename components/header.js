@@ -203,6 +203,12 @@ const Button = styled(CustomButton)`
 			@media (hover: hover) {
 				&:hover {
 					color: var(--color-primary);
+					background-color: var(--color-text);
+					border-color: var(--color-text);
+					.before,
+					.after {
+						display: none;
+					}
 				}
 			}
 		`}
