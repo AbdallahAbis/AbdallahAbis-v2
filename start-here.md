@@ -28,7 +28,6 @@ root/                               → Project root directory
 │   │   └── typing.js               → Typing animation logic inside laptop graphic
 │   ├── about.js                    → About section of the site
 │   ├── analytics.js                → Site analytics/metrics section
-│   ├── blog.js                     → Blog section
 │   ├── contact.js                  → Contact section
 │   ├── footer.js                   → Website footer
 │   ├── header.js                   → Hero/header with name, intro, and CTA
@@ -45,7 +44,6 @@ root/                               → Project root directory
 ├── pages/                         → Next.js page routes
 │   ├── _app.js                    → Custom App component for global config
 │   ├── _document.js               → Custom HTML Document for meta, fonts, etc.
-│   ├── blog.js                    → `/blog` page route
 │   └── index.js                   → Homepage (`/`)
 ├── public/                        → Static assets served by Next.js
 │   ├── brand/                     → Branding assets (logos, screenshots, etc.)

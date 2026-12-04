@@ -37,9 +37,6 @@ const Layout = ({ children, data }) => {
 
 	// Calling this after the site is loaded and every time the URL is Changes
 	useEffect(() => {
-		if (location.route === '/blog/[post]') {
-			return changeTitle(location.query.post.replace(/-/g, ' '));
-		}
 		const setPath =
 			location.route === '/'
 				? `${location.asPath.slice(2).charAt(0).toUpperCase()}${asPath.slice(
@@ -62,7 +59,7 @@ const Layout = ({ children, data }) => {
         <div className="innerContainer">{children}</div>
       </main>
       <Footer />
-      {location.route !== "/blog/[post]" && <SocialMedia />}
+      <SocialMedia />
       <Particles />
 	  <SpeedInsights />
     </>
