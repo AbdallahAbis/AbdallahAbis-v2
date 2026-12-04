@@ -15,7 +15,6 @@ const List = styled.ol`
   max-width: 80rem;
   margin: 0 auto;
   text-align: left;
-  opacity: ${({ $muted }) => ($muted ? 0.75 : 1)};
 `;
 const Row = styled.li`
   display: grid;
@@ -37,7 +36,7 @@ const Row = styled.li`
     grid-template-columns: 6rem minmax(0, 1fr);
   }
 `;
-const Number = styled.span`
+const Index = styled.span`
   font-family: var(--font-code);
   font-size: 1.4rem;
   color: var(--color-main);
@@ -48,6 +47,7 @@ const ProjectTitle = styled.h3`
   font-size: 2rem;
   font-weight: 500;
   line-height: 1.4;
+  opacity: ${({ $muted }) => ($muted ? 0.75 : 1)};
 `;
 const Meta = styled.p`
   font-family: var(--font-code);
@@ -61,7 +61,7 @@ const Description = styled.p`
   font-size: 1.5rem;
   line-height: 1.7;
   margin-top: 1.5rem;
-  opacity: 0.85;
+  opacity: ${({ $muted }) => ($muted ? 0.65 : 0.85)};
 `;
 const Role = styled.p`
   font-family: var(--font-code);
@@ -70,7 +70,7 @@ const Role = styled.p`
   color: var(--color-main);
   margin-top: 0.5rem;
 `;
-const EarlierHeading = styled.h3`
+const EarlierHeading = styled.h2`
   max-width: 80rem;
   margin: 8rem auto 2rem;
   text-align: left;
@@ -87,15 +87,15 @@ const EarlierHeading = styled.h3`
 // Styles End
 
 const ProjectList = ({ projects, start = 1, muted = false }) => (
-  <List start={start} $muted={muted}>
+  <List start={start}>
     {projects.map(({ title, meta, role, description }, i) => (
       <Row key={title} data-animate>
-        <Number>{String(start + i).padStart(2, "0")}</Number>
+        <Index>{String(start + i).padStart(2, "0")}</Index>
         <div>
-          <ProjectTitle>{title}</ProjectTitle>
+          <ProjectTitle $muted={muted}>{title}</ProjectTitle>
           {meta && <Meta>{meta}</Meta>}
           {role && <Role>{role}</Role>}
-          <Description>{description}</Description>
+          <Description $muted={muted}>{description}</Description>
         </div>
       </Row>
     ))}
@@ -105,7 +105,9 @@ const ProjectList = ({ projects, start = 1, muted = false }) => (
 const Work = ({ data: { selected = [], earlier = [] } }) => {
   return (
     <Container id="work">
-      <Title data-animate>Selected work.</Title>
+      <Title data-animate forwardedAs="h2">
+        Selected work.
+      </Title>
       <ProjectList projects={selected} />
 
       {earlier.length > 0 && (

@@ -50,7 +50,6 @@ root/                               → Project root directory
 │   ├── fonts/                     → Custom font files
 │   ├── icons/                     → Icon assets
 │   ├── images/                    → General image assets
-│   ├── projects/                  → Project-related images/media
 │   └── favicon.ico                → Site favicon
 ├── styles/                        → Global styles and font declarations
 │   └── fonts.css
