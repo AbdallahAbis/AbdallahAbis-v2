@@ -79,7 +79,7 @@ const socialMedia = [
   },
   {
     name: "Instagram",
-    url: "https://www.instagram.com/abis_abdallah",
+    url: "https://www.instagram.com/abis.abdallah",
   },
 ];
 
