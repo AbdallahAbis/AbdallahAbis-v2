@@ -1,53 +1,42 @@
 ---
-projects:
+# Selected work uses the approved Upwork portfolio wording; earlier work uses the short abis.dev wording.
+selected:
   [
     {
-      image: '/projects/koons.jpg',
-      techs: [Gatsby.js, Graphql, TailwindCss, Sanity CMS, Cloudflare workers],
-      description: "Worked with other developers at TouchlessInc to build a new fast website for one of the biggest auto dealers in the US with ~29 locations, I was one of the core team members who built the website from scratch, I built some of the UI and functionality, especially the SRP and VDP pages, and worked on Cloudflare workers, I also worked on the Stock syncing from vAuto to Sanity CMS.",
-      live: 'https://www.koons.com/',
+      title: 'Consolidating many client CMS datasets into one shared dataset',
+      meta: 'Touchless Inc. · 2026',
+      role: 'Led implementation and cutover; refined the plan',
+      description: 'Every dealer client had its own Sanity dataset, with its own editor roles, tokens and API traffic. I led the implementation and cutover that moved them into one shared, tenant-aware dataset. After the move, new clients needed no new dataset, roles or Studio, and uncached API requests fell by about 85%. Each client moved during a short planned editor freeze, and old datasets were deleted only after a tested restore. The work followed a colleague''s plan, which I refined and extended along the way.',
     },
     {
-      image: '/projects/Akoni.jpg',
-      techs: [Gatsby.js, Graphql, Redux, Redux-persist, TailwindCss, Shopify CMS],
-      description: "I've had the pleasure to work with <a href='http://standby.pa-th.com/' target='_blank'>PATH</a> on another project which is an online presence for Akoni where they can sell their products, I handled most of the UI, Functionality, and API calls while PATH has handled Shopify CMS config."  ,
-      live: 'https://akoni.com/',
+      title: 'Rebuilding a dealer inventory sync pipeline on Cloudflare Workflows',
+      meta: 'Touchless Inc. · 2026',
+      role: 'Go-to engineer; co-designed the rebuild, led implementation',
+      description: 'A dealer''s website is only as good as the inventory behind it, and that inventory arrives from many vendors in many formats. For years I was the go-to engineer for the TypeScript pipeline that turns it into live listings. In 2026 I co-designed its rebuild on Cloudflare Workflows and led the implementation. Each feed runs in isolation, a run can be rehearsed without touching real data, and one dealer group can be resynced on its own.',
     },
     {
-      image: '/projects/cutByFred.jpg',
-      techs: [Gatsby.js, Graphql, Redux, Redux-persist, TailwindCss, Wordpress CMS],
-      description: "I've had the pleasure to work with <a href='http://standby.pa-th.com/' target='_blank'>PATH</a> to build an online presence for Cut By Fred where they can sell their products and allow clients to book appointments, I handled most of the UI, Functionality, and API calls while PATH has handled wordpress CMS and some of the UI details."  ,
-      live: 'https://cutbyfred.com/',
+      title: 'Moving production services off a GraphQL layer to direct PostgreSQL',
+      meta: 'Touchless Inc. · 2026',
+      role: 'Co-led and co-designed; built, released and maintained',
+      description: 'The hard part of replacing a data layer is everything that quietly depends on it. Production Cloudflare Workers read and wrote through a Hasura GraphQL layer, and I co-led their move to direct PostgreSQL. We designed it so nothing calling those services had to change, with the same responses, queue behavior and error handling. Then I cleaned up the old layer in stages, dropping unused tables, untracking raw tables and removing stale GraphQL code.',
+    },
+  ]
+earlier:
+  [
+    {
+      title: 'Koons and the previous dealer website platform',
+      meta: 'Touchless Inc.',
+      description: 'Core-team engineer on the previous generation of a shared platform that powered websites for multiple car dealers, with Koons as the public example. It''s where my work on the platform''s inventory and data systems began.',
     },
     {
-      image: '/projects/shopse.jpg',
-      techs:
-        [Gatsby.js, GraphQl, Redux.js, Stripe, Strapi CMS, Styled-components],
-      description:
-        'Shopse is a complete online shop. Built from scratch using Gatsby
-        and pure CSS for performance and SEO, it has Search, Sort,
-        Category functionalities.',
-      live: 'https://shopse.netlify.app/',
-      code: 'https://github.com/AbdallahAbis/Shopse-client',
+      title: 'Executive analytics dashboard',
+      meta: 'Enterprise client · Upwork',
+      description: 'Took over and extended a TypeScript and React dashboard for an enterprise client, a codebase I hadn''t written.',
     },
     {
-      image: '/projects/wearandsmile.jpg',
-      techs:
-        [React.js, Redux.js, Redux-saga, Firebase, Styled-components, Stripe],
-      description:
-        "Wear and Shop is my first website built using React.js and it's an
-        imaginary eCommerce website that was designed and developed by me.
-        I tried to implement most of the necessary things on an eCommerce
-        website.",
-      live: 'https://wearandsmile.netlify.app/',
-      code: 'https://github.com/AbdallahAbis/smile',
-    },
-    {
-      image: '/projects/portfolio-v1.jpg',
-      techs: [Gatsby.js, Styled-components, Markdown],
-      description: 'I built version 1 of my portfolio while learning Gatsby.js, the portfolio has bunch of CSS animations and it was re-designed by me as the design was inspired but another person.',
-      live: 'https://v1.abis.dev',
-      code: 'https://github.com/AbdallahAbis/Abdallah-Abis',
+      title: 'Ecommerce sites',
+      meta: 'Client work · 2021',
+      description: 'Gatsby ecommerce sites for two brands, built for a client. Both brands have since moved to other platforms.',
     },
   ]
 ---
