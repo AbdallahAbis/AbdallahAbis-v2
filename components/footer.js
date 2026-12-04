@@ -48,8 +48,9 @@ const Vercel = styled(VercelIcon)`
 const Footer = () => {
 	return (
 		<Container>
-			<p>
-				© 2026 Abdallah Abis
+			{/* Static page: the client corrects the build-time year */}
+			<p suppressHydrationWarning>
+				© {new Date().getFullYear()} Abdallah Abis
 			</p>
 
 			<p>
