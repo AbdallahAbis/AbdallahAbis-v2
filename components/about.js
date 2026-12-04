@@ -24,7 +24,6 @@ const InnerContainer = styled.div`
   @media ${device.xLarge} {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 6rem;
   }
 `;
 const Title = styled(Headline)`
@@ -39,7 +38,8 @@ const Title = styled(Headline)`
 
   @media ${device.xLarge} {
     grid-row: 1;
-    justify-content: center;
+    justify-content: flex-start;
+    margin-bottom: 2.5rem;
   }
 `;
 const Bio = styled(Paragraph)`
@@ -51,7 +51,7 @@ const Bio = styled(Paragraph)`
   }
 
   @media ${device.xLarge} {
-    margin-bottom: 0;
+    margin-bottom: 6rem;
     max-width: 80rem;
     justify-self: center;
     text-align: left;
@@ -138,7 +138,7 @@ const ObjectContainer = styled.div`
     grid-row: 3;
     max-width: 80rem;
     justify-self: center;
-    margin: 0;
+    margin: 0 0 6rem;
   }
 `;
 // Styles End
