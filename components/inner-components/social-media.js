@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import styled from "styled-components";
 import { AnimationsContext } from "../../contexts/animationsContext";
 import { rollInBottom } from "../../lib/animations";

@@ -1,6 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import Typewriter from 'typewriter-effect/dist/core';
+import { siteTitle } from '../../lib/site';
+
+// Each entry is typed, then deleted, after "I work with ". The last one stays.
+const stack = ['Cloudflare.', 'PostgreSQL.', 'Sanity.', 'TypeScript.'];
 
 const Container = styled.div`
 	font-family: var(--font-code);
@@ -19,7 +23,7 @@ const Typing = () => {
 			loop: true,
 		});
 
-		typeWriter
+		const intro = typeWriter
 			.start()
 			.pauseFor(6500)
 			.typeString('Hi there,<br/>')
@@ -28,18 +32,16 @@ const Typing = () => {
 			.pauseFor(1000)
 			.typeString('Based in Chiang Mai, Thailand.<br/>')
 			.pauseFor(1000)
-			.typeString('Senior TypeScript Engineer.<br/><br/>')
+			.typeString(`${siteTitle}.<br/><br/>`)
 			.pauseFor(500)
-			.typeString('I work with Cloudflare.')
-			.deleteChars(11)
-			.pauseFor(500)
-			.typeString('PostgreSQL.')
-			.deleteChars(11)
-			.pauseFor(500)
-			.typeString('Sanity.')
-			.deleteChars(7)
-			.pauseFor(500)
-			.typeString('TypeScript.<br/><br/><br/>')
+			.typeString('I work with ');
+
+		stack.slice(0, -1).forEach((tech) => {
+			intro.typeString(tech).deleteChars(tech.length).pauseFor(500);
+		});
+
+		intro
+			.typeString(`${stack[stack.length - 1]}<br/><br/><br/>`)
 			.pauseFor(1000)
 			.typeString('Taking on new contract work, remote.<br/><br/>')
 			.pauseFor(1000)
@@ -48,7 +50,9 @@ const Typing = () => {
 			)
 			.pauseFor(5000)
 			.deleteAll(0);
-	});
+
+		return () => typeWriter.stop();
+	}, []);
 
 	return (
 		<Container>

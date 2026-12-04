@@ -6,6 +6,7 @@ import Layout from '../components/layout/layout';
 import Testimonials from '../components/testimonials';
 import Work from "../components/work";
 import { getContentByPath } from "../lib/queryMarkdown";
+import { siteTitle } from "../lib/site";
 
 const IndexPage = ({
   navData,
@@ -20,7 +21,7 @@ const IndexPage = ({
       <Head>
         <meta
           name="description"
-          content="Senior TypeScript Engineer. Backend engineer for live TypeScript products, and I take on frontend work when a feature needs it."
+          content={`${siteTitle}. ${headerData.summary}`}
         />
       </Head>
       <Layout data={navData}>

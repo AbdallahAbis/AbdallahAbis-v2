@@ -8,6 +8,7 @@ import {
 	tiltInBottomRight,
 } from '../lib/animations';
 import device from '../theme/media';
+import { siteTitle } from '../lib/site';
 import CustomButton from './custom/button';
 import Headline from './custom/headline';
 import Paragraph from './custom/paragraph';
@@ -229,20 +230,23 @@ const Buttons = styled.div`
 `;
 // Styles End
 
-const Header = ({ data: { headline, paragraph, buttons } }) => {
+const Header = ({ data: { summary, paragraph, buttons } }) => {
 	const [noAnimations] = useContext(AnimationsContext);
 	return (
 		<Container id='home'>
 			<InnerContainer>
 				<ContentContainer>
-					<Title aria-label={headline} noAnimations={noAnimations}>
-						{headline}
+					{/* Trailing dot takes the accent color, like the other section titles */}
+					<Title aria-label={siteTitle} noAnimations={noAnimations}>
+						{`${siteTitle}.`}
 					</Title>
-					<Description noAnimations={noAnimations}>{paragraph}</Description>
+					<Description noAnimations={noAnimations}>
+						{summary} {paragraph}
+					</Description>
 					<Buttons>
-						{buttons?.map(({ text, link, variant }, i) => (
+						{buttons?.map(({ text, link, variant }) => (
 							<Button
-								key={i}
+								key={link}
 								href={link}
 								noAnimations={noAnimations}
 								$secondary={variant === 'secondary'}
