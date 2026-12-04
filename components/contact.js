@@ -56,19 +56,40 @@ const Button = styled(CustomButton)`
 		margin-bottom: 2rem;
 	}
 `;
+const Links = styled.div`
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 1rem 3rem;
+	margin-top: 4rem;
+	font-family: var(--font-code);
+	font-size: 1.4rem;
+
+	a:hover {
+		color: var(--color-main);
+	}
+`;
+
 const Contact = ({ data: { subtitle, paragraph, contact } }) => {
 	return (
 		<Container data-animate id='contact'>
-			<Title>Get In Touch!</Title>
+			<Title>Get in touch.</Title>
 			<SubTitle>{subtitle}</SubTitle>
 
 			<p>{paragraph}</p>
 
-			{contact?.map((contactWay, i) => (
-				<Button key={i} href={contactWay?.link} tag='a' target='_blank'>
-					{contactWay?.text}
+			{contact?.[0] && (
+				<Button href={contact[0].link} tag='a' target='_blank'>
+					{contact[0].text}
 				</Button>
-			))}
+			)}
+			<Links>
+				{contact?.slice(1).map((contactWay, i) => (
+					<a key={i} href={contactWay?.link} target='_blank' rel='noopener noreferrer'>
+						{contactWay?.text}
+					</a>
+				))}
+			</Links>
 		</Container>
 	);
 };

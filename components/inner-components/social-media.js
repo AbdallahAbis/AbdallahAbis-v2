@@ -2,10 +2,8 @@ import { useContext, useEffect } from "react";
 import styled from "styled-components";
 import { AnimationsContext } from "../../contexts/animationsContext";
 import { rollInBottom } from "../../lib/animations";
-import CodePen from "../../public/icons/codepen.svg";
 import Github from "../../public/icons/github.svg";
 import LinkedIn from "../../public/icons/linkedin.svg";
-import Twitter from "../../public/icons/twitter.svg";
 import UpWork from "../../public/icons/upwork.svg";
 import Instagram from "../../public/icons/instagram.svg";
 import device from "../../theme/media";
@@ -59,10 +57,6 @@ export const Icon = styled.a`
 const SVG = ({ name }) =>
   name === "LinkedIn" ? (
     <LinkedIn />
-  ) : name === "CodePen" ? (
-    <CodePen />
-  ) : name === "Twitter" ? (
-    <Twitter />
   ) : name === "upWork" ? (
     <UpWork />
   ) : name === "GitHub" ? (
@@ -84,16 +78,8 @@ const socialMedia = [
     url: "https://www.linkedin.com/in/abdallah-abis/",
   },
   {
-    name: "CodePen",
-    url: "https://codepen.io/abdallah-abis",
-  },
-  {
     name: "Instagram",
     url: "https://www.instagram.com/abis_abdallah",
-  },
-  {
-    name: "Twitter",
-    url: "https://twitter.com/Dev_abis",
   },
 ];
 

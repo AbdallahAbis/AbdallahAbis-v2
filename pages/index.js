@@ -20,7 +20,7 @@ const IndexPage = ({
       <Head>
         <meta
           name="description"
-          content="I'm a JAM Stack web developer, currently freelancing full-time on Upwork, I offer money-back guarantee, premium, after-sales service, you..."
+          content="Senior TypeScript Engineer. Backend engineer for live TypeScript products, and I take on frontend work when a feature needs it."
         />
       </Head>
       <Layout data={navData}>

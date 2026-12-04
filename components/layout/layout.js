@@ -13,12 +13,12 @@ import Navigation from '../navigation';
 const Layout = ({ children, data }) => {
 	const location = useRouter();
 	const { asPath } = location;
-	const [sectionForTitle, setSectionForTitle] = useState('Front-end Web Dev');
+	const [sectionForTitle, setSectionForTitle] = useState('Senior TypeScript Engineer');
 	const [noAnimations, setNoAnimations] = useContext(AnimationsContext);
 
 	// Changes the Window Title (The Part After | )
 	const changeTitle = (path) => {
-		if (!path || path === '/') return setSectionForTitle('Front-end Web Dev');
+		if (!path || path === '/') return setSectionForTitle('Senior TypeScript Engineer');
 		setSectionForTitle(path);
 	};
 

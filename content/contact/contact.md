@@ -1,12 +1,12 @@
 ---
-subtitle: "I'm looking for opportunities."
-paragraph: 'If you are looking for a freelancer then you are in the right place, as I’m currently freelancing full time, or if you are looking for a full-time employee, otherwise, if you just want to say hi, I will definitely say Hi back to you.'
+subtitle: 'Taking on new contract work, remote.'
+paragraph: 'Integrations, data pipelines, migrations, or senior TypeScript backend work in an existing product. Tell me what the system does today and what needs to change.'
 contact:
   [
-    { link: 'mailto:contact@abis.dev', text: 'Contact me via E-mail' },
-    {
-      link: 'https://www.upwork.com/freelancers/~012d12ad79941dfff5',
-      text: 'Contact me on Upwork',
-    },
+    { link: 'mailto:contact@abis.dev', text: 'contact@abis.dev' },
+    { link: 'https://www.upwork.com/freelancers/~012d12ad79941dfff5', text: 'Upwork' },
+    { link: 'https://www.linkedin.com/in/abdallah-abis/', text: 'LinkedIn' },
+    { link: 'https://github.com/AbdallahAbis', text: 'GitHub' },
+    { link: 'https://www.instagram.com/abis_abdallah', text: 'Instagram' },
   ]
 ---

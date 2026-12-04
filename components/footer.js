@@ -49,11 +49,7 @@ const Footer = () => {
 	return (
 		<Container>
 			<p>
-				©&nbsp;
-				<a target='_blank' href=''>
-					Abis Abdallah
-				</a>
-				&nbsp;2020 - 2021.
+				© 2026 Abdallah Abis
 			</p>
 
 			<p>

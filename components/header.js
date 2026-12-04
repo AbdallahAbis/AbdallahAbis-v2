@@ -8,7 +8,6 @@ import {
 	tiltInBottomRight,
 } from '../lib/animations';
 import device from '../theme/media';
-import Analytics from './inner-components/analytics';
 import CustomButton from './custom/button';
 import Headline from './custom/headline';
 import Paragraph from './custom/paragraph';
@@ -192,10 +191,34 @@ const Button = styled(CustomButton)`
 		margin: 0;
 		animation-delay: ${({ noAnimations }) => (noAnimations ? '0.4s' : '3.3s')};
 	}
+	${({ $secondary }) =>
+		$secondary &&
+		css`
+			color: var(--color-main);
+			background: transparent;
+			border: 1px solid var(--color-main);
+			&:after {
+				background: transparent;
+			}
+		`}
+`;
+const Buttons = styled.div`
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2rem;
+
+	& > * {
+		margin: 0;
+	}
+
+	@media ${device.xxLarge} {
+		justify-content: flex-start;
+	}
 `;
 // Styles End
 
-const Header = ({ data: { headline, paragraph, button, analytics } }) => {
+const Header = ({ data: { headline, paragraph, buttons } }) => {
 	const [noAnimations] = useContext(AnimationsContext);
 	return (
 		<Container id='home'>
@@ -205,15 +228,23 @@ const Header = ({ data: { headline, paragraph, button, analytics } }) => {
 						{headline}
 					</Title>
 					<Description noAnimations={noAnimations}>{paragraph}</Description>
-					<Button href='/#testimonials' noAnimations={noAnimations}>
-						<span className='before'></span> {button}
-						<span className='after'></span>
-					</Button>
+					<Buttons>
+						{buttons?.map(({ text, link }, i) => (
+							<Button
+								key={i}
+								href={link}
+								noAnimations={noAnimations}
+								$secondary={i > 0}
+							>
+								<span className='before'></span> {text}
+								<span className='after'></span>
+							</Button>
+						))}
+					</Buttons>
 				</ContentContainer>
 				<ComputerContainer noAnimations={noAnimations}>
 					<Computer />
 				</ComputerContainer>
-				<Analytics data={analytics} noAnimations={noAnimations} />
 			</InnerContainer>
 		</Container>
 	);
