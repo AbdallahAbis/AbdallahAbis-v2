@@ -1,11 +1,10 @@
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import styled from "styled-components";
 import { AnimationsContext } from "../../contexts/animationsContext";
 import { rollInBottom } from "../../lib/animations";
-import CodePen from "../../public/icons/codepen.svg";
+import socialLinks from "../../lib/socialLinks";
 import Github from "../../public/icons/github.svg";
 import LinkedIn from "../../public/icons/linkedin.svg";
-import Twitter from "../../public/icons/twitter.svg";
 import UpWork from "../../public/icons/upwork.svg";
 import Instagram from "../../public/icons/instagram.svg";
 import device from "../../theme/media";
@@ -56,63 +55,32 @@ export const Icon = styled.a`
   }
 `;
 
-const SVG = ({ name }) =>
-  name === "LinkedIn" ? (
-    <LinkedIn />
-  ) : name === "CodePen" ? (
-    <CodePen />
-  ) : name === "Twitter" ? (
-    <Twitter />
-  ) : name === "upWork" ? (
-    <UpWork />
-  ) : name === "GitHub" ? (
-    <Github />
-  ) : name === 'Instagram' ? (
-		<Instagram />
-	): null;
-const socialMedia = [
-  {
-    name: "upWork",
-    url: "https://www.upwork.com/freelancers/~012d12ad79941dfff5",
-  },
-  {
-    name: "GitHub",
-    url: "https://github.com/AbdallahAbis",
-  },
-  {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/abdallah-abis/",
-  },
-  {
-    name: "CodePen",
-    url: "https://codepen.io/abdallah-abis",
-  },
-  {
-    name: "Instagram",
-    url: "https://www.instagram.com/abis_abdallah",
-  },
-  {
-    name: "Twitter",
-    url: "https://twitter.com/Dev_abis",
-  },
-];
+const icons = {
+  upwork: UpWork,
+  linkedin: LinkedIn,
+  github: Github,
+  instagram: Instagram,
+};
 
 const SocialMedia = (props) => {
   const [noAnimations] = useContext(AnimationsContext);
 
   return (
     <SocialContainer noAnimations={noAnimations} {...props}>
-      {socialMedia.map(({ name, url }, i) => (
-        <Icon
-          key={i}
-          aria-label={name}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <SVG name={name} />
-        </Icon>
-      ))}
+      {socialLinks.map(({ id, label, url }) => {
+        const SvgIcon = icons[id];
+        return (
+          <Icon
+            key={id}
+            aria-label={label}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {SvgIcon && <SvgIcon />}
+          </Icon>
+        );
+      })}
     </SocialContainer>
   );
 };

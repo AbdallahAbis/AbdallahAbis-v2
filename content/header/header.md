@@ -1,11 +1,10 @@
 ---
-headline: 'Success is the sum of small efforts, repeated day in and day out.'
-paragraph: "I'm a front-end web developer, currently freelancing full-time on Upwork, I offer money-back guarantee, premium, after-sales service, you can always check my past client’s feedback in the testimonials section to make sure you are in good hands."
-button: 'Testimonials'
-analytics:
+# The hero headline is siteTitle in lib/site.js (also used for the tab title, meta description and typing animation).
+summary: "Backend engineer for live TypeScript products, and I take on frontend work when a feature needs it."
+paragraph: "For five years at Touchless Inc. I went from its dealer websites to the inventory and content systems behind them, most recently co-designing a pipeline rebuild on Cloudflare Workflows and leading the cutover of a multi-tenant Sanity consolidation."
+buttons:
   [
-    { number: '16', of: 'Happy Clients' },
-    { number: '27', of: 'Completed Projects' },
-    { number: '3087', of: 'Hours Billed' },
+    { text: 'See my work', link: '/#work' },
+    { text: 'Get in touch', link: '/#contact', variant: 'secondary' },
   ]
 ---

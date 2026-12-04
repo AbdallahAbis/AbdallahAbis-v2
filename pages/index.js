@@ -6,6 +6,7 @@ import Layout from '../components/layout/layout';
 import Testimonials from '../components/testimonials';
 import Work from "../components/work";
 import { getContentByPath } from "../lib/queryMarkdown";
+import { siteTitle } from "../lib/site";
 
 const IndexPage = ({
   navData,
@@ -20,7 +21,7 @@ const IndexPage = ({
       <Head>
         <meta
           name="description"
-          content="I'm a JAM Stack web developer, currently freelancing full-time on Upwork, I offer money-back guarantee, premium, after-sales service, you..."
+          content={`${siteTitle}. ${headerData.summary}`}
         />
       </Head>
       <Layout data={navData}>

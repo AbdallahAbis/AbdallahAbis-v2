@@ -1,7 +1,6 @@
 import styled, { css } from 'styled-components';
 import NextJsIcon from '../public/icons/next-js.svg';
 import GithubIcon from '../public/icons/github.svg';
-import VercelIcon from '../public/icons/vercel.svg';
 import device from '../theme/media';
 const Container = styled.div`
 	font-family: var(--font-code);
@@ -41,19 +40,13 @@ const NextJs = styled(NextJsIcon)`
 const Github = styled(GithubIcon)`
 	${icon}
 `;
-const Vercel = styled(VercelIcon)`
-	${icon}
-`;
 
 const Footer = () => {
 	return (
 		<Container>
-			<p>
-				©&nbsp;
-				<a target='_blank' href=''>
-					Abis Abdallah
-				</a>
-				&nbsp;2020 - 2021.
+			{/* Static page: the client corrects the build-time year */}
+			<p suppressHydrationWarning>
+				© {new Date().getFullYear()} Abdallah Abis
 			</p>
 
 			<p>
@@ -70,9 +63,9 @@ const Footer = () => {
 				</a>
 			</p>
 			<p>
-				and deployed on
-				<a target='_blank' href='https://vercel.com/'>
-					<Vercel />
+				and deployed on&nbsp;
+				<a target='_blank' href='https://workers.cloudflare.com/'>
+					Cloudflare
 				</a>
 			</p>
 		</Container>

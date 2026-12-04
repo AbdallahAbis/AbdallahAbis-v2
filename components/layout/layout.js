@@ -1,9 +1,9 @@
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useContext, useEffect, useState } from 'react';
 import { AnimationsContext } from '../../contexts/animationsContext';
 import AnimateInView from '../../lib/isInView';
+import { siteTitle } from '../../lib/site';
 import GlobalStyles from '../../theme/global/global-styles';
 import Footer from '../footer';
 import Particles from '../inner-components/particles';
@@ -13,12 +13,12 @@ import Navigation from '../navigation';
 const Layout = ({ children, data }) => {
 	const location = useRouter();
 	const { asPath } = location;
-	const [sectionForTitle, setSectionForTitle] = useState('Front-end Web Dev');
+	const [sectionForTitle, setSectionForTitle] = useState(siteTitle);
 	const [noAnimations, setNoAnimations] = useContext(AnimationsContext);
 
 	// Changes the Window Title (The Part After | )
 	const changeTitle = (path) => {
-		if (!path || path === '/') return setSectionForTitle('Front-end Web Dev');
+		if (!path || path === '/') return setSectionForTitle(siteTitle);
 		setSectionForTitle(path);
 	};
 
@@ -37,9 +37,6 @@ const Layout = ({ children, data }) => {
 
 	// Calling this after the site is loaded and every time the URL is Changes
 	useEffect(() => {
-		if (location.route === '/blog/[post]') {
-			return changeTitle(location.query.post.replace(/-/g, ' '));
-		}
 		const setPath =
 			location.route === '/'
 				? `${location.asPath.slice(2).charAt(0).toUpperCase()}${asPath.slice(
@@ -62,9 +59,8 @@ const Layout = ({ children, data }) => {
         <div className="innerContainer">{children}</div>
       </main>
       <Footer />
-      {location.route !== "/blog/[post]" && <SocialMedia />}
+      <SocialMedia />
       <Particles />
-	  <SpeedInsights />
     </>
   );
 };

@@ -16,16 +16,14 @@ const Container = styled.section`
   }
 `;
 const InnerContainer = styled.div`
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
 
   @media ${device.xLarge} {
     display: grid;
-    grid-template-columns: 1fr max-content;
-    grid-template-rows: repeat(3, max-content);
-    align-items: center;
-    gap: 6rem;
+    grid-template-columns: 1fr;
   }
 `;
 const Title = styled(Headline)`
@@ -39,9 +37,8 @@ const Title = styled(Headline)`
   }
 
   @media ${device.xLarge} {
-    grid-column: 1 / span 2;
-    grid-row: 1;
     justify-content: flex-start;
+    margin-bottom: 2.5rem;
   }
 `;
 const Bio = styled(Paragraph)`
@@ -53,10 +50,11 @@ const Bio = styled(Paragraph)`
   }
 
   @media ${device.xLarge} {
-    margin-bottom: 0;
+    margin-bottom: 6rem;
+    width: 100%;
+    max-width: 80rem;
+    justify-self: center;
     text-align: left;
-    grid-column: 1;
-    grid-row: 2;
   }
 `;
 const SkillsContainer = styled.div`
@@ -104,10 +102,10 @@ const SkillsContainer = styled.div`
   }
   @media ${device.xLarge} {
     grid-row-gap: 2.5rem;
-    grid-column: 1 / -1;
-    grid-row: 3;
-    max-width: 100%%;
     justify-items: left;
+    width: 100%;
+    max-width: 80rem;
+    justify-self: center;
   }
 `;
 const Skill = styled.p`
@@ -128,25 +126,16 @@ const Skill = styled.p`
   }
 `;
 const ObjectContainer = styled.div`
-  display: block;
   position: relative;
   width: 100%;
-  margin: 0 auto;
-  margin-top: 5rem;
+  margin: 2rem auto 5rem;
   overflow: hidden;
   border-radius: 5px;
 
   @media ${device.xLarge} {
-    grid-row: 4;
-    margin-top: 0;
-    margin-left: 0;
-    display: block;
-    margin-top: 0;
-  }
-  @media ${device.xxLarge} {
-    width: 300px;
-    grid-column: 2;
-		grid-row: 2;
+    max-width: 80rem;
+    justify-self: center;
+    margin: 0 0 6rem;
   }
 `;
 // Styles End
@@ -158,21 +147,23 @@ const About = ({ data: { skills, images, contentHtml, blurredImage } }) => {
         <Title data-animate forwardedAs="h2">
           A Little About Me.
         </Title>
+        {/* div, not p: the markdown HTML is its own <p> paragraphs */}
         <Bio
+          forwardedAs="div"
           data-animate
           dangerouslySetInnerHTML={{
             __html: contentHtml,
           }}
         />
+        <ObjectContainer>
+          <PhotoGrid photos={images} />
+        </ObjectContainer>
+
         <SkillsContainer data-animate>
           {skills.map((skill, i) => (
             <Skill key={i}>{skill}</Skill>
           ))}
         </SkillsContainer>
-
-        <ObjectContainer>
-          <PhotoGrid photos={images} />
-        </ObjectContainer>
       </InnerContainer>
     </Container>
   );
@@ -197,15 +188,11 @@ const Grid = styled.div`
   @media ${device.large} {
     grid-template-columns: repeat(3, 1fr);
   }
-
-  @media ${device.xxLarge} {
-    grid-template-columns: 1fr;
-  }
 `;
 
 const PhotoWrapper = styled.div`
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   width: 100%;
   transition: opacity 0.3s ease;
 
@@ -223,10 +210,6 @@ const PhotoWrapper = styled.div`
 
   @media ${device.large} {
     display: ${({ $index }) => ($index < 3 ? "block" : "none")};
-  }
-
-  @media ${device.xxLarge} {
-    display: block;
   }
 
   .image {
@@ -247,7 +230,13 @@ export function PhotoGrid({ photos }) {
             $index={index}
             data-animate
           >
-            <Image src={photo.src} alt={photo.alt} fill className="image" />
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(min-width: 1280px) 270px, (min-width: 1025px) 33vw, (min-width: 641px) 50vw, 100vw"
+              className="image"
+            />
           </PhotoWrapper>
         ))}
       </Grid>

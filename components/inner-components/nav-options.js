@@ -178,7 +178,7 @@ const NavOptions = ({
 				: location.route.slice(1);
 		const active = options.filter((el) => el.toLowerCase() === activeHash);
 		setActiveNavLink(
-			active[0] ? active[0] : activeHash === 'blog/[post]' ? 'blog' : 'home'
+			active[0] ? active[0] : 'home'
 		);
 	}, [location, options]);
 
@@ -229,8 +229,6 @@ const NavOptions = ({
               href={
                 option.toLowerCase() === "home"
                   ? "/"
-                  : option.toLowerCase() === "blog"
-                  ? "/blog"
                   : `/#${option.toLowerCase()}`
               }
             >

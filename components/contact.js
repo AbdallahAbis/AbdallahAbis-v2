@@ -3,6 +3,7 @@ import device from '../theme/media';
 import { scaleUp } from '../lib/animations';
 import CustomButton from './custom/button';
 import Headline from './custom/headline';
+import socialLinks from '../lib/socialLinks';
 
 const Container = styled.section`
 	margin: 0 auto;
@@ -56,19 +57,38 @@ const Button = styled(CustomButton)`
 		margin-bottom: 2rem;
 	}
 `;
-const Contact = ({ data: { subtitle, paragraph, contact } }) => {
+const Links = styled.div`
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 1rem 3rem;
+	margin-top: 4rem;
+	font-family: var(--font-code);
+	font-size: 1.4rem;
+
+	a:hover {
+		color: var(--color-main);
+	}
+`;
+
+const Contact = ({ data: { subtitle, paragraph, email } }) => {
 	return (
 		<Container data-animate id='contact'>
-			<Title>Get In Touch!</Title>
+			<Title>Get in touch.</Title>
 			<SubTitle>{subtitle}</SubTitle>
 
 			<p>{paragraph}</p>
 
-			{contact?.map((contactWay, i) => (
-				<Button key={i} href={contactWay?.link} tag='a' target='_blank'>
-					{contactWay?.text}
-				</Button>
-			))}
+			<Button href={`mailto:${email}`} tag='a'>
+				{email}
+			</Button>
+			<Links>
+				{socialLinks.map(({ id, label, url }) => (
+					<a key={id} href={url} target='_blank' rel='noopener noreferrer'>
+						{label}
+					</a>
+				))}
+			</Links>
 		</Container>
 	);
 };

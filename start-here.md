@@ -28,7 +28,6 @@ root/                               → Project root directory
 │   │   └── typing.js               → Typing animation logic inside laptop graphic
 │   ├── about.js                    → About section of the site
 │   ├── analytics.js                → Site analytics/metrics section
-│   ├── blog.js                     → Blog section
 │   ├── contact.js                  → Contact section
 │   ├── footer.js                   → Website footer
 │   ├── header.js                   → Hero/header with name, intro, and CTA
@@ -45,14 +44,12 @@ root/                               → Project root directory
 ├── pages/                         → Next.js page routes
 │   ├── _app.js                    → Custom App component for global config
 │   ├── _document.js               → Custom HTML Document for meta, fonts, etc.
-│   ├── blog.js                    → `/blog` page route
 │   └── index.js                   → Homepage (`/`)
 ├── public/                        → Static assets served by Next.js
 │   ├── brand/                     → Branding assets (logos, screenshots, etc.)
 │   ├── fonts/                     → Custom font files
 │   ├── icons/                     → Icon assets
 │   ├── images/                    → General image assets
-│   ├── projects/                  → Project-related images/media
 │   └── favicon.ico                → Site favicon
 ├── styles/                        → Global styles and font declarations
 │   └── fonts.css
@@ -112,7 +109,7 @@ Visit [http://localhost:3000](http://localhost:3000) in your browser.
 yarn build
 ```
 
-Start the production server with:
+This writes a static export to `out/`. To build and serve it locally the way Cloudflare does:
 
 ```bash
 yarn start
@@ -122,7 +119,7 @@ yarn start
 
 ## ☁️ Deployment
 
-This project is optimized for deployment on [Vercel](https://vercel.com). Simply import your repo, set it up via the Vercel dashboard, and you're good to go.
+The site is a static export served by [Cloudflare Workers](https://workers.cloudflare.com/) static assets (see `wrangler.jsonc`). Workers Builds deploys `main` to production and gives each pull request branch a preview URL.
 
 ---
 
