@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { useContext, useEffect, useState } from 'react';
 import { AnimationsContext } from '../../contexts/animationsContext';
 import AnimateInView from '../../lib/isInView';
-import { siteTitle } from '../../lib/site';
+import { siteTitle, siteUrl } from '../../lib/site';
 import GlobalStyles from '../../theme/global/global-styles';
 import Footer from '../footer';
 import Particles from '../inner-components/particles';
@@ -13,7 +13,12 @@ import Navigation from '../navigation';
 const Layout = ({ children, data }) => {
 	const location = useRouter();
 	const { asPath } = location;
-	const [sectionForTitle, setSectionForTitle] = useState(siteTitle);
+	const isHome = location.route === '/';
+	const isNotFound = location.route === '/404';
+	const notFoundTitle = 'Page not found';
+	const [sectionForTitle, setSectionForTitle] = useState(
+		isNotFound ? notFoundTitle : siteTitle
+	);
 	const [noAnimations, setNoAnimations] = useContext(AnimationsContext);
 
 	// Changes the Window Title (The Part After | )
@@ -37,6 +42,7 @@ const Layout = ({ children, data }) => {
 
 	// Calling this after the site is loaded and every time the URL is Changes
 	useEffect(() => {
+		if (isNotFound) return setSectionForTitle(notFoundTitle);
 		const setPath =
 			location.route === '/'
 				? `${location.asPath.slice(2).charAt(0).toUpperCase()}${asPath.slice(
@@ -52,6 +58,10 @@ const Layout = ({ children, data }) => {
     <>
       <Head>
         <title>{`Abdallah Abis | ${sectionForTitle}`}</title>
+        {/* One indexable URL: www.abis.dev serves the same page */}
+        {isHome && <link rel="canonical" href={`${siteUrl}/`} />}
+        {/* Keep "not found" responses out of search results */}
+        {isNotFound && <meta name="robots" content="noindex" />}
       </Head>
       <GlobalStyles />
       <Navigation data={data} />

@@ -160,7 +160,9 @@ const Testimonials = ({ data: { testimonials } }) => {
 	}, []);
 	return (
 		<Container id='testimonials'>
-			<Title data-animate>What people say.</Title>
+			<Title data-animate forwardedAs="h2">
+				What people say.
+			</Title>
 			<OuterContainer data-animate>
 				<InnerContainer id='testimonials-slides'>
 					{testimonials.map(({ testimonial, name, role }, i) => (
