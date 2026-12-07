@@ -2,9 +2,9 @@
 testimonials:
   [
     {
-      testimonial: "From the front end of our dealer websites to the inventory systems behind them, his work has been awesome and his ownership has continued to grow. … He asks good questions, pushes back when we're making something too complicated, and helps find a better way.",
+      testimonial: "He was one of the people I could count on when something broke and it wasn't obvious where to start. … I appreciated that he thought as much about how we'd know the move worked as he did about getting it done. … He cares about what the customer actually sees, and he leaves the work in a place where the next person can pick it up.",
       name: 'Kyle Mountsier',
-      role: 'Co-founder, Touchless / Auto Genius',
+      role: 'COO & Co-Founder, Touchless',
     },
     {
       testimonial: 'He took on some of the largest and most complex projects on our platform and saw each one through to production.',
