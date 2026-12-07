@@ -74,7 +74,7 @@ const Links = styled.div`
 const Contact = ({ data: { subtitle, paragraph, email } }) => {
 	return (
 		<Container data-animate id='contact'>
-			<Title>Get in touch.</Title>
+			<Title forwardedAs="h2">Get in touch.</Title>
 			<SubTitle>{subtitle}</SubTitle>
 
 			<p>{paragraph}</p>
